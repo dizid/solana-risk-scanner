@@ -1,30 +1,56 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-</script>
+<!-- src/App.vue -->
+<!-- Root component for the Solana Risk Scanner app. -->
+<!-- Provides a simple navigation bar and router-view for page rendering. -->
+<!-- Keeps design clean and responsive, with minimal interference to existing structure. -->
+<!-- Uses basic CSS for layout; can be extended with Tailwind later if needed. -->
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class="app-container">
+    <!-- Navigation bar for switching between pages -->
+    <nav class="nav">
+      <router-link to="/" class="nav-link">Dashboard</router-link>
+      <router-link to="/scan" class="nav-link">Scan Wallet</router-link>
+    </nav>
+    <!-- Main content area for routed pages -->
+    <router-view class="content" />
   </div>
-  <HelloWorld msg="Vite + Vue" />
 </template>
 
+<script setup>
+  // No script logic needed; router handles navigation
+</script>
+
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.nav {
+  background-color: #f8f9fa;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-bottom: 20px;
 }
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+.nav-link {
+  margin-right: 15px;
+  text-decoration: none;
+  color: #007bff;
+  font-weight: 500;
+}
+.nav-link:hover {
+  text-decoration: underline;
+}
+.content {
+  min-height: calc(100vh - 100px);
+}
+@media (max-width: 768px) {
+  .nav {
+    text-align: center;
+  }
+  .nav-link {
+    display: inline-block;
+    margin: 5px 10px;
+  }
 }
 </style>

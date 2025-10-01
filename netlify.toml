@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/api/helius"
+  to = "/.netlify/functions/helius-proxy"
+  status = 200
